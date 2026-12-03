@@ -3,6 +3,8 @@ extends CharacterState
 
 func enter() -> void:
 	input.input_buffer.clear()
+	if ctrl.shape_col_ground:
+		ctrl.velocity = ctrl.velocity.slide(ctrl.shape_col_ground[0].normal)
 	
 func exit() -> void:
 	pass
