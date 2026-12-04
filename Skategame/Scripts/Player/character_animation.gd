@@ -8,10 +8,9 @@ extends Node
 @onready var skeleton_3d: Skeleton3D = $"../../Character_Visual/Char_Skeleton/Skeleton3D"
 @onready var body_mesh : MeshInstance3D = $"../../Character_Visual/Char_Skeleton/Skeleton3D/char_body"
 
-var anim_blend : Vector2 = Vector2.ZERO #blendvector for animations
 var ANIM_INTERP_SPEED : float = 5.0 #interpolation speed between anim states
-var vis_up : Vector3 = Vector3.UP
 
+var anim_blend : Vector2 = Vector2.ZERO #blendvector for animations
 var trick_anim : bool = false #false if first trick animation is used, true if second
 var trick0 : AnimationNode
 var trick1 : AnimationNode
