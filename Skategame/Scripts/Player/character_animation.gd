@@ -10,6 +10,7 @@ extends Node
 
 var anim_blend : Vector2 = Vector2.ZERO #blendvector for animations
 var ANIM_INTERP_SPEED : float = 5.0 #interpolation speed between anim states
+var vis_up : Vector3 = Vector3.UP
 
 var trick_anim : bool = false #false if first trick animation is used, true if second
 var trick0 : AnimationNode
@@ -52,7 +53,17 @@ func reset_vis_balance() -> void:
 	skeleton_3d.rotation = Vector3(0,0,0)	
 		
 func set_vis_transform(char_controller : CharacterController, _delta, _speed) -> void:
-	Char.global_transform = Char.global_transform.interpolate_with(char_controller.global_transform, _delta * _speed)
+	# interpolates only the visual upvector
+	var target_basis = char_controller.global_transform.basis
+	var current_basis = Char.global_transform.basis
+	# interpolate upvector only
+	var new_up = current_basis.y.slerp(target_basis.y, _delta * _speed).normalized()
+	# construct a new basis
+	var new_forward = target_basis.z
+	var new_right = new_up.cross(new_forward).normalized()
+	new_forward = new_right.cross(new_up).normalized()
+	# apply only the smoothed upvector rotation, but keep the position
+	Char.global_transform.basis = Basis(new_right, new_up, new_forward)
 	Char.global_position = char_controller.global_position
 
 func reset_vis_transform(_transform : Transform3D) -> void:
