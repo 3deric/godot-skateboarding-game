@@ -1,7 +1,9 @@
 extends CharacterStateGround
 
 func enter() -> void:
-	pass
+	if ctrl.shape_col_ground:
+		ctrl.velocity = ctrl.velocity.slide(ctrl.shape_col_ground[0].normal)
+		ctrl.apply_floor_snap() # force floor snap
 	
 func exit() -> void:
 	pass
