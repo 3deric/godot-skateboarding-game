@@ -27,7 +27,7 @@ func _air_movement(_delta) -> void:
 	var _rot_delta = ctrl.Char_Input.get_input().x * ctrl.stats.rot_jump * _delta
 	ctrl.global_rotate(ctrl.xform.basis.y, _rot_delta)
 	ctrl.velocity.y -= GlobalSettings.GRAVITY * _delta
-	ctrl.up_direction = lerp(ctrl.up_direction,Vector3.UP, _delta * GlobalSettings.UP_ALIGN_SPEED)
+	ctrl.up_direction = Vector3.UP
 	ctrl.set_previous_values()
 	if _surface_check_delay(_delta):
 		_ground_check()
