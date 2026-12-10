@@ -52,9 +52,21 @@ func reset_vis_balance() -> void:
 	skeleton_3d.rotation = Vector3(0,0,0)	
 		
 func set_vis_transform(char_controller : CharacterController, _delta, _speed) -> void:
-	Char.global_transform = Char.global_transform.interpolate_with(char_controller.global_transform, _delta * _speed)
-	Char.global_position = char_controller.global_position
+	var ref_basis    : Basis = char_controller.global_basis
+	var target_basis : Basis = Char.global_basis
+	
+	var ref_up : Vector3 = ref_basis.y
+	var new_up : Vector3 = target_basis.y
+	new_up = new_up.slerp(ref_up, _delta * _speed).normalized()
+	var forward : Vector3 = ref_basis.z.normalized()
+	var right   : Vector3 = forward.cross(-new_up).normalized()
+	forward = right.cross(-new_up).normalized()
 
+	var new_basis : Basis = Basis(right, new_up, -forward)
+	var new_transform : Transform3D = char_controller.transform
+	new_transform.basis =  new_basis
+	Char.global_transform = new_transform
+	
 func reset_vis_transform(_transform : Transform3D) -> void:
 	Char.global_transform = _transform
 
