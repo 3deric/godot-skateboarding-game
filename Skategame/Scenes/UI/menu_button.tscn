@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://dno0npxf58dcw"]
+
+[ext_resource type="Script" uid="uid://bhws8ovk640dt" path="res://Scripts/UI/menu_button.gd" id="1_k5i4o"]
+[ext_resource type="FontFile" uid="uid://pipbfkxpghvc" path="res://Assets/UI/Fonts/Roboto-VariableFont_wdth,wght.ttf" id="1_p37kh"]
+[ext_resource type="Material" uid="uid://tqti8p02piig" path="res://Assets/UI/Shaders/ui_button.tres" id="1_rjie7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjie7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k5i4o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_56pne"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ujyj2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nqedb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rjie7"]
+font = ExtResource("1_p37kh")
+font_size = 28
+outline_size = 2
+
+[node name="MenuButton" type="Button"]
+anchors_preset = -1
+anchor_right = 0.21006945
+anchor_bottom = 0.09104938
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rjie7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k5i4o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_56pne")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ujyj2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nqedb")
+text = "
+
+"
+script = ExtResource("1_k5i4o")
+color_default = Color(0.18000498, 0.18000484, 0.18000486, 1)
+color_hover = Color(0.7411765, 0.11372549, 0.23137255, 1)
+color_active = Color(0.9503563, 0.2275851, 0.3351268, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="."]
+material = ExtResource("1_rjie7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("1_p37kh")
+theme_override_font_sizes/font_size = 20
+text = "Button"
+label_settings = SubResource("LabelSettings_rjie7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

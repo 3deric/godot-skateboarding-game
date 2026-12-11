@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://tqti8p02piig"]
+
+[ext_resource type="Shader" uid="uid://cjbww7jl5tni6" path="res://Assets/UI/Shaders/ui_button.gdshader" id="1_n2fil"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_g75ck"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n2fil"]
+noise = SubResource("FastNoiseLite_g75ck")
+
+[resource]
+shader = ExtResource("1_n2fil")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_n2fil")
+shader_parameter/dist_threshold = 8.00000038
+shader_parameter/dist_threshold_side = 32.00000152
+shader_parameter/uv_tiling = 8.82000037145
+shader_parameter/tex_size = 512.0
+shader_parameter/levels = 4.0
+shader_parameter/contrast = 0.10000000149012
