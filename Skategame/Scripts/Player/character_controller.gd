@@ -36,6 +36,7 @@ var standing_timer : float = GlobalSettings.STANDING_TIMER
 @onready var Char_Fall : CharacterFallcheck = $"../Systems/Char_Fall"
 @onready var Char_Statemachine: CharacterStatemachine = $"../Systems/Char_Statemachine"
 @onready var Player_Scene : Player = $".."
+@onready var Path_Follow : PathFollow3D = $"../Systems/PathFollow3D"
 
 #grind and lip trick variables
 var balance_time  : float = 1.0
@@ -43,6 +44,7 @@ var balance_angle : float = 0.0 #value between - pi and pi to balance the player
 var balance_dir : int = 0 #defines balance direction based on last input
 var path : Path3D = null
 var path_closed : bool = false
+var path_length : float = 0.0
 var path_dir : int = 0
 var lip_start_pos : Vector3 = Vector3.ZERO
 var lip_start_up : Vector3 = Vector3.ZERO

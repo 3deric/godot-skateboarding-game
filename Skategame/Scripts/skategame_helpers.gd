@@ -77,6 +77,12 @@ static func get_stick_curve(_path: Path3D,_offset: float, _threshold):
 		return false
 	else:
 		return true
+		
+static func get_stick_path(_path_length: float, _offset : float, _threshold: float = 0.001):
+	if(_offset <= _threshold or _offset >= _path_length -_threshold):
+		return false
+	else:
+		return true
 
 static func wrap_curve(_path : Path3D, _offset : float) -> float:
 	var _curve : Curve3D = _path.curve
