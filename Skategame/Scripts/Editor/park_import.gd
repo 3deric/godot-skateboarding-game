@@ -38,6 +38,8 @@ func setup_rail(node : Node3D, scene : Node3D) -> void:
 		var _t : Transform3D = parent.transform.affine_inverse()
 		_pos *= _t
 		_curve.add_point(_pos)
+		var _angle : float = 0.1
+		_curve.set_point_tilt(i, _angle)
 	if name.split('_')[2] == 'Closed':
 		_curve.closed = true
 		
@@ -78,3 +80,19 @@ func setup_rail(node : Node3D, scene : Node3D) -> void:
 	#set material
 	_csg.material = load('res://Assets/Materials/M_path.tres')
 	#_csg.set_script(load('res://Scripts/Editor/rail_init.gd'))
+	for i in range(_curve.point_count):
+		var _normal = _get_point_normal(i, _mesh_arrays)
+		print(i, _normal)	
+	
+func _debug_surface_arrays(mesh_arrays):	
+	var colors = mesh_arrays[Mesh.ARRAY_COLOR]
+	for color in colors:
+		var normal : Vector3 = Vector3(color.r, color.g, color.b)
+		normal = normal * 2.0 - Vector3.ONE
+		print(normal.normalized())
+		
+func _get_point_normal(i : int, mesh_arrays) -> Vector3:
+	var color : Color = mesh_arrays[Mesh.ARRAY_COLOR][i]
+	var normal : Vector3 = Vector3(color.r, color.g, color.b)
+	return (normal * 2.0 - Vector3.ONE).normalized()
+	
