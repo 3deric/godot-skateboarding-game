@@ -3,6 +3,7 @@ extends EditorScenePostImport
 
 const OFFSET : float = 0.05
 const PATH_INTERVAL : float = 0.25
+const TANGENT_SAMPLE : float = 0.01 # AI GENERATED
 
 func _post_import(scene):
 	var nodes : Array = scene.get_children()
@@ -38,8 +39,24 @@ func setup_rail(node : Node3D, scene : Node3D) -> void:
 		var _t : Transform3D = parent.transform.affine_inverse()
 		_pos *= _t
 		_curve.add_point(_pos)
-		var _angle : float = 0.1
+
+	# AI GENERATED: Calculate curve tilt from Blender vertex colours
+	for i : int in range(_curve.point_count):
+		var _up : Vector3 = _get_point_normal(i, _mesh_arrays)
+		var _offset : float = _curve.get_closest_offset(_curve.get_point_position(i))
+		# Calculate actual tangent
+		var _p1 : Vector3 = _curve.sample_baked(maxf(0.0, _offset - TANGENT_SAMPLE))
+		var _p2 : Vector3 = _curve.sample_baked(_offset + TANGENT_SAMPLE)
+		var _tangent : Vector3 = (_p2 - _p1).normalized()
+		# Get default curve frame
+		var _frame : Transform3D = _curve.sample_baked_with_rotation(_offset, true, true)
+		var _reference_up : Vector3 = _frame.basis.y.normalized()
+		# Project upvector onto plane perpendicular to tangent
+		_up = (_up - _tangent * _up.dot(_tangent)).normalized()
+		# Calculate signed tilt
+		var _angle : float = atan2(_tangent.dot(_reference_up.cross(_up)),_reference_up.dot(_up))
 		_curve.set_point_tilt(i, _angle)
+		
 	if name.split('_')[2] == 'Closed':
 		_curve.closed = true
 		
@@ -80,19 +97,12 @@ func setup_rail(node : Node3D, scene : Node3D) -> void:
 	#set material
 	_csg.material = load('res://Assets/Materials/M_path.tres')
 	#_csg.set_script(load('res://Scripts/Editor/rail_init.gd'))
-	for i in range(_curve.point_count):
-		var _normal = _get_point_normal(i, _mesh_arrays)
-		print(i, _normal)	
-	
-func _debug_surface_arrays(mesh_arrays):	
-	var colors = mesh_arrays[Mesh.ARRAY_COLOR]
-	for color in colors:
-		var normal : Vector3 = Vector3(color.r, color.g, color.b)
-		normal = normal * 2.0 - Vector3.ONE
-		print(normal.normalized())
-		
+
+# AI GENERATED: Decode Blender vertex colours into Godot upvectors
 func _get_point_normal(i : int, mesh_arrays) -> Vector3:
 	var color : Color = mesh_arrays[Mesh.ARRAY_COLOR][i]
-	var normal : Vector3 = Vector3(color.r, color.g, color.b)
-	return (normal * 2.0 - Vector3.ONE).normalized()
-	
+	var up : Vector3 = Vector3(color.r, color.g, color.b)
+	up = up * 2.0 - Vector3.ONE
+	# Blender -> Godot coordinate conversion
+	up = Vector3(up.x, up.z, -up.y)
+	return up.normalized()
